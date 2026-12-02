@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Juan Acosta | Barbería y Cuidado Personal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0b0c0e;
+      --surface-dark: #14161a;
+      --surface-elevated: #1b1e24;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-primary: #f5f5f7;
+      --text-muted: #a1a6b3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      /* Fondo marmoleado en negro, blanco y gris */
+      background-image:
+        radial-gradient(ellipse at 15% 12%, rgba(255, 255, 255, 0.11) 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 20%, rgba(185, 192, 204, 0.09) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 78%, rgba(255, 255, 255, 0.07) 0%, transparent 55%),
+        linear-gradient(135deg, #090a0c 0%, #16181d 26%, #23272e 48%, #111317 72%, #090a0c 100%);
+      background-attachment: fixed;
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Capa sutil de vetas de mármol decorativas */
+    .marble-veins {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      background-image:
+        repeating-linear-gradient(
+          28deg,
+          transparent,
+          transparent 48px,
+          rgba(255, 255, 255, 0.045) 49px,
+          transparent 51px,
+          transparent 118px,
+          rgba(160, 168, 180, 0.05) 119px,
+          transparent 122px
+        ),
+        repeating-linear-gradient(
+          -42deg,
+          transparent,
+          transparent 75px,
+          rgba(255, 255, 255, 0.03) 76px,
+          transparent 79px
+        );
+    }
+
+    /* Marca de agua sutil "Juan Acosta" en todo el diseño */
+    .watermark-layer {
+      position: fixed;
+      inset: -25%;
+      width: 150%;
+      height: 150%;
+      pointer-events: none;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 48px;
+      transform: rotate(-22deg);
+      align-content: center;
+      justify-items: center;
+      user-select: none;
+    }
+
+    .watermark-item {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.45rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.055);
+      white-space: nowrap;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Tarjeta con acabado mármol/cristal oscuro */
+    .product-card {
+      background: linear-gradient(165deg, rgba(30, 34, 41, 0.88) 0%, rgba(15, 17, 21, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.26);
+      box-shadow: 0 24px 48px -15px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .marble-badge {
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.14), rgba(140, 148, 162, 0.08));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    /* Marco fotográfico elegante con efecto mármol y marca de agua sutil */
+    .product-photo-frame {
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.14), transparent 55%),
+        linear-gradient(145deg, #121418 0%, #242933 48%, #101216 100%);
+    }
+
+    .product-photo-frame::after {
+      content: 'Juan Acosta';
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.34);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+    }
+
+    /* Fondo marmoleado en negro, blanco y gris para la vitrina de cada producto */
+    .marble-showcase-bg {
+      background-color: #111317;
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 82% 24%, rgba(185, 193, 206, 0.18) 0%, transparent 50%),
+        radial-gradient(circle at 55% 82%, rgba(255, 255, 255, 0.14) 0%, transparent 55%),
+        repeating-linear-gradient(
+          32deg,
+          rgba(255, 255, 255, 0.055) 0px,
+          rgba(255, 255, 255, 0.055) 2px,
+          transparent 2px,
+          transparent 36px
+        ),
+        linear-gradient(145deg, #0b0d10 0%, #1d2128 38%, #2c313b 54%, #14171c 78%, #090b0e 100%);
+    }
+
+    /* Scrollbar discreto */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0f12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c313b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #424957;
+    }
+  </style>
+</head>
+<body>
+  <!-- Vetas decorativas de mármol -->
+  <div class="marble-veins" aria-hidden="true"></div>
+
+  <!-- Capa de marca de agua sutil "Juan Acosta" -->
+  <div id="watermarkLayer" class="watermark-layer" aria-hidden="true"></div>
+
+  <!-- Contenido principal -->
+  <div class="content-layer flex flex-col min-h-screen">
+    <!-- Encabezado superior -->
+    <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#0b0c0e]/80 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl marble-badge flex items-center justify-center shrink-0 shadow-inner">
+            <span class="font-serif-display italic font-bold text-xl text-white">JA</span>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] uppercase tracking-[0.22em] text-zinc-400 truncate">Catálogo Oficial</p>
+            <h1 class="font-serif-display text-2xl sm:text-3xl font-bold tracking-wide text-white truncate">
+              Juan Acosta
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            id="copyLinkBtn"
+            type="button"
+            class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/15 transition flex items-center gap-2 cursor-pointer"
+            title="Copiar enlace de este catálogo"
+          >
+            <svg class="w-4 h-4 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+            <span class="hidden sm:inline">Copiar enlace</span>
+          </button>
+
+          <button
+            id="openCartBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition flex items-center gap-2 shadow-lg cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span>Pedido</span>
+            <span id="cartCountBadge" class="ml-0.5 px-2 py-0.5 text-xs font-bold rounded-full bg-zinc-950 text-white">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sección Hero / Presentación -->
+    <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-6">
+      <div class="rounded-3xl p-6 sm:p-10 border border-white/12 bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/60 backdrop-blur-md shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium marble-badge text-zinc-200 mb-4">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Barbería &amp; Cuidado Personal • Precios en COP
+            </span>
+            <h2 class="font-serif-display text-3xl sm:text-5xl font-bold leading-tight text-white">
+              Estilo, definición y cuidado capilar en un solo lugar.
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed">
+              Explora los productos disponibles de <strong class="text-white font-semibold">Juan Acosta</strong>, revisa sus modos de uso, filtra por categoría y arma tu pedido al instante.
+            </p>
+          </div>
+
+          <!-- Buscador rápido -->
+          <div class="w-full lg:w-80">
+            <label for="searchInput" class="block text-xs uppercase tracking-wider text-zinc-400 mb-2">
+              Buscar producto
+            </label>
+            <div class="relative">
+              <input
+                id="searchInput"
+                type="text"
+                placeholder="Ej. Minoxidil, cera, polvo, barba..."
+                class="w-full rounded-2xl bg-black/50 border border-white/15 focus:border-white/40 focus:outline-none pl-10 pr-4 py-3 text-sm text-white placeholder-zinc-500 transition"
+              />
+              <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div class="mt-7 pt-6 border-t border-white/10 flex flex-wrap items-center gap-2 sm:gap-3" id="categoryFilters" role="tablist" aria-label="Categorías de productos">
+          <!-- Renderizado dinámicamente por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Grilla de productos -->
+    <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 flex-1">
+      <div class="flex items-center justify-between mb-5">
+        <p id="resultsCounter" class="text-xs sm:text-sm text-zinc-400">Mostrando 6 productos</p>
+        <button
+          id="resetFiltersBtn"
+          type="button"
+          class="hidden text-xs text-zinc-300 hover:text-white underline cursor-pointer"
+        >
+          Limpiar filtros
+        </button>
+      </div>
+
+      <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <!-- Tarjetas de productos renderizadas por JS -->
+      </div>
+
+      <!-- Estado vacío cuando no hay coincidencias -->
+      <div id="emptyState" class="hidden rounded-3xl border border-white/10 bg-black/40 p-10 text-center my-6">
+        <p class="font-serif-display text-2xl text-white mb-2">No encontramos productos con ese filtro</p>
+        <p class="text-sm text-zinc-400 mb-5">Prueba con otra palabra clave o selecciona la categoría "Todos".</p>
+        <button
+          id="emptyResetBtn"
+          type="button"
+          class="px-5 py-2.5 rounded-xl bg-white text-zinc-950 text-sm font-semibold hover:bg-zinc-200 transition cursor-pointer"
+        >
+          Ver todos los productos
+        </button>
+      </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="mt-14 border-t border-white/10 bg-black/60 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div>
+          <p class="font-serif-display text-xl font-bold text-white">Juan Acosta</p>
+          <p class="text-xs text-zinc-400 mt-0.5">Catálogo interactivo de barbería y cuidado personal • Marca de agua: Juan Acosta</p>
+        </div>
+        <p class="text-xs text-zinc-500">
+          Precios expresados en Pesos Colombianos (COP). Sujetos a disponibilidad.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Cajón lateral / Modal de Pedido -->
+  <div id="cartDrawerBackdrop" class="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200"></div>
+  <aside
+    id="cartDrawer"
+    aria-label="Resumen de pedido"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#121418] border-l border-white/15 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <div class="p-5 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.2em] text-zinc-400">Juan Acosta</span>
+        <h3 class="font-serif-display text-2xl font-bold text-white">Tu Lista de Pedido</h3>
+      </div>
+      <button
+        id="closeCartBtn"
+        type="button"
+        aria-label="Cerrar panel de pedido"
+        class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white transition cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+      <!-- Ítems del carrito renderizados por JS -->
+    </div>
+
+    <div class="p-5 border-t border-white/10 bg-[#0d0f12] space-y-4">
+      <div class="space-y-2">
+        <label for="customerNameInput" class="block text-xs text-zinc-400">Tu nombre (opcional para el mensaje)</label>
+        <input
+          id="customerNameInput"
+          type="text"
+          placeholder="Ej. Carlos Gómez"
+          class="w-full rounded-xl bg-white/5 border border-white/15 focus:border-white/40 focus:outline-none px-3.5 py-2.5 text-sm text-white placeholder-zinc-500"
+        />
+      </div>
+
+      <!-- Configuración de número de WhatsApp para recibir pedidos -->
+      <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <label for="whatsappNumberInput" class="text-xs font-medium text-zinc-300">
+            WhatsApp de Juan Acosta (con código de país)
+          </label>
+          <span id="whatsappStatusBadge" class="text-[11px] text-emerald-400 font-medium">Activo: +573027918815</span>
+        </div>
+        <input
+          id="whatsappNumberInput"
+          type="tel"
+          inputmode="numeric"
+          placeholder="Ej. 573027918815"
+          class="w-full rounded-xl bg-black/45 border border-white/15 focus:border-white/40 focus:outline-none px-3.5 py-2 text-sm text-white placeholder-zinc-500"
+        />
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <p class="text-[11px] text-zinc-400 leading-snug">
+            Se guarda en este navegador.
+          </p>
+          <button
+            id="testWhatsappBtn"
+            type="button"
+            class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 transition cursor-pointer shrink-0"
+          >
+            Probar WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-base font-semibold text-white pt-1">
+        <span>Total estimado</span>
+        <span id="cartTotalText" class="text-lg font-bold">$0 COP</span>
+      </div>
+
+      <div id="orderSummaryBox" class="hidden rounded-2xl bg-white/[0.04] border border-white/12 p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-zinc-300">Resumen listo para enviar o copiar:</span>
+          <button
+            id="copyOrderSummaryBtn"
+            type="button"
+            class="text-xs font-semibold text-white underline hover:text-zinc-300 cursor-pointer"
+          >
+            Copiar texto
+          </button>
+        </div>
+        <pre id="orderSummaryText" class="text-xs text-zinc-300 whitespace-pre-wrap font-sans leading-relaxed max-h-40 overflow-y-auto"></pre>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button
+          id="generateOrderBtn"
+          type="button"
+          class="w-full py-3 px-4 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 font-semibold text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+        >
+          <span>Enviar por WhatsApp</span>
+        </button>
+        <button
+          id="clearCartBtn"
+          type="button"
+          class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/15 font-medium text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          Vaciar lista
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Notificación tipo toast (sin alert) -->
+  <div
+    id="toastMessage"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-white text-zinc-950 text-xs sm:text-sm font-semibold shadow-2xl border border-zinc-300 opacity-0 translate-y-3 pointer-events-none transition-all duration-200 max-w-[90vw] text-center"
+  ></div>
+
+  <script>
+    /**
+     * Datos de los 6 productos del catálogo de Juan Acosta.
+     * Incluye categoría, nombre comercial, subtítulo técnico, precio en COP,
+     * descripción y modo de uso.
+     */
+    const PRODUCTS = [
+      {
+        id: 'polvo-textura',
+        name: 'Polvo de textura',
+        subtitle: 'Immortal Infuse — Styling Texturizing Hair Powder ("Light Hold")',
+        category: 'Peinado y Fijación',
+        price: 32000,
+        badge: 'Fijación Ligera',
+        accentFrom: '#2c3038',
+        accentTo: '#14161a',
+        description:
+          'Polvo texturizador capilar de fijación ligera que aporta volumen inmediato, cuerpo y textura natural sin dejar sensación pesada ni brillo artificial.',
+        usage:
+          'Aplica una pequeña cantidad sobre el cabello seco (en raíces o medios) y moldea con las manos o peine hasta lograr el volumen y textura deseados.'
+      },
+      {
+        id: 'minoxidil-5',
+        name: 'Minoxidil',
+        subtitle: 'Kirkland Signature — Minoxidil Topical Solution USP 5% (60 mL)',
+        category: 'Cuidado y Estimulación',
+        price: 38000,
+        badge: 'Solución 5%',
+        accentFrom: '#1e293b',
+        accentTo: '#0f172a',
+        description:
+          'Solución tópica al 5% sin aroma diseñada para el tratamiento de estimulación y crecimiento capilar en hombres, en presentación de 60 mL (2 FL OZ).',
+        usage:
+          'Con el cabello y la piel limpios y secos, aplica la dosis indicada directamente sobre la zona a tratar (según recomendación del envase o especialista), evita enjuagar de inmediato y lava tus manos al finalizar.'
+      },
+      {
+        id: 'derma-roller',
+        name: 'Derma roller',
+        subtitle: 'Derma Roller System — 540 Agujas',
+        category: 'Cuidado y Estimulación',
+        price: 20000,
+        badge: '540 Agujas',
+        accentFrom: '#3b2432',
+        accentTo: '#161217',
+        description:
+          'Rodillo de microagujas (540 agujas) enfocado en estimular la piel y favorecer una mejor absorción de tratamientos tópicos complementarios.',
+        usage:
+          'Desinfecta el rodillo antes y después de cada uso; pásalo suavemente sobre la piel limpia sin hacer presión excesiva. Evita su uso sobre piel irritada, con heridas o acné activo.'
+      },
+      {
+        id: 'roterbart-oil',
+        name: 'Roterbart oil',
+        subtitle: 'Roterbart Professionell — Beard Oil',
+        category: 'Barba',
+        price: 24000,
+        badge: 'Cuidado de Barba',
+        accentFrom: '#2b2d33',
+        accentTo: '#121316',
+        description:
+          'Aceite para barba formulado para suavizar el vello facial, reducir la resequedad y aportar un aspecto cuidado, limpio y manejable.',
+        usage:
+          'Frota unas pocas gotas entre las palmas de las manos y masajea desde la piel debajo de la barba hasta las puntas, preferiblemente con la barba limpia.'
+      },
+      {
+        id: 'immortal-nyc',
+        name: 'Imortal NYC',
+        subtitle: 'Immortal NYC — Matte Styling ("Extreme Dry")',
+        category: 'Peinado y Fijación',
+        price: 30000,
+        badge: 'Acabado Mate',
+        accentFrom: '#1f3328',
+        accentTo: '#101713',
+        description:
+          'Cera de peinado con acabado mate y efecto seco que ayuda a definir el estilo con control firme y natural sin brillo excesivo.',
+        usage:
+          'Toma una pequeña cantidad, presiónala y frótala entre las palmas para activarla y distribúyela de forma uniforme sobre el cabello seco para dar forma y fijación.'
+      },
+      {
+        id: 'estilo-monkey',
+        name: 'Estilo monkey',
+        subtitle: 'Estilo Monkey — Cera Cremosa Mate "Phantom" (150 g)',
+        category: 'Peinado y Fijación',
+        price: 24000,
+        badge: 'Textura Fibrosa • 150 g',
+        accentFrom: '#2a2238',
+        accentTo: '#13111a',
+        description:
+          'Cera cremosa de acabado mate con textura fibrosa (150 g), ideal para moldear y dar definición con buena maleabilidad en el peinado diario.',
+        usage:
+          'Toma una porción moderada, frotala entre tus dedos o palmas para activar las fibras y aplícala sobre el cabello seco peinando a tu gusto.'
+      }
+    ];
+
+    /**
+     * Genera un gráfico SVG embebido de alta nitidez con el estilo marmoleado
+     * en negro, blanco y gris, marca de agua "Juan Acosta" y la representación
+     * visual de cada producto para garantizar que siempre se vea en el catálogo.
+     */
+    function getProductArtworkDataUri(productId, compact = false) {
+      const w = compact ? 160 : 640;
+      const h = compact ? 160 : 420;
+
+      let productGraphic = '';
+      if (productId === 'polvo-textura') {
+        productGraphic = `
+          <g transform="translate(320, 215)">
+            <ellipse cx="0" cy="118" rx="145" ry="20" fill="rgba(0,0,0,0.55)"/>
+            <g transform="translate(-82, 8)">
+              <rect x="-36" y="-85" width="72" height="165" rx="14" fill="#eceef2" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="-26" y="-102" width="52" height="20" rx="5" fill="#cbd5e1"/>
+              <rect x="-32" y="-45" width="64" height="36" rx="4" fill="#64748b"/>
+              <text x="0" y="-22" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="800">STYLING</text>
+            </g>
+            <g transform="translate(82, 8)">
+              <rect x="-36" y="-85" width="72" height="165" rx="14" fill="#eceef2" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="-26" y="-102" width="52" height="20" rx="5" fill="#cbd5e1"/>
+              <rect x="-32" y="-45" width="64" height="36" rx="4" fill="#64748b"/>
+              <text x="0" y="-22" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="800">STYLING</text>
+            </g>
+            <g transform="translate(0, 0)">
+              <rect x="-46" y="-102" width="92" height="205" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2.5"/>
+              <rect x="-32" y="-122" width="64" height="24" rx="6" fill="#d4d4d8"/>
+              <text x="0" y="-74" text-anchor="middle" fill="#18181b" font-family="Inter, sans-serif" font-size="10" font-weight="800">IMMORTAL INFUSE</text>
+              <rect x="-40" y="-56" width="80" height="44" rx="5" fill="#475569"/>
+              <text x="0" y="-28" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="900">STYLING</text>
+              <text x="0" y="6" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="9" font-weight="700">HAIR POWDER</text>
+              <rect x="-26" y="20" width="52" height="18" rx="3" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+              <text x="0" y="32" text-anchor="middle" fill="#dc2626" font-family="Inter, sans-serif" font-size="9" font-weight="800">33% FREE</text>
+              <text x="0" y="76" text-anchor="middle" fill="#18181b" font-family="Inter, sans-serif" font-size="11" font-weight="800">IMMORTAL</text>
+            </g>
+          </g>
+        `;
+      } else if (productId === 'minoxidil-5') {
+        productGraphic = `
+          <g transform="translate(320, 215)">
+            <ellipse cx="0" cy="116" rx="125" ry="18" fill="rgba(0,0,0,0.55)"/>
+            <g transform="translate(-52, 6)">
+              <rect x="-44" y="-78" width="88" height="172" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="-32" y="-102" width="64" height="26" rx="6" fill="#e2e8f0"/>
+              <rect x="-40" y="-50" width="80" height="24" fill="#334155"/>
+              <text x="0" y="-34" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="10" font-weight="800">KIRKLAND</text>
+              <rect x="-40" y="-22" width="80" height="92" rx="4" fill="#1d4ed8"/>
+              <text x="0" y="12" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="15" font-weight="900">Minoxidil</text>
+              <text x="0" y="30" text-anchor="middle" fill="#dbeafe" font-family="Inter, sans-serif" font-size="9" font-weight="700">SOLUTION 5%</text>
+              <text x="0" y="56" text-anchor="middle" fill="#fde047" font-family="Inter, sans-serif" font-size="9" font-weight="800">60 mL (2 FL OZ)</text>
+            </g>
+            <g transform="translate(52, 6)">
+              <rect x="-44" y="-78" width="88" height="172" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="-32" y="-102" width="64" height="26" rx="6" fill="#e2e8f0"/>
+              <rect x="-40" y="-50" width="80" height="24" fill="#334155"/>
+              <text x="0" y="-34" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="10" font-weight="800">KIRKLAND</text>
+              <rect x="-40" y="-22" width="80" height="92" rx="4" fill="#1d4ed8"/>
+              <text x="0" y="12" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="15" font-weight="900">Minoxidil</text>
+              <text x="0" y="30" text-anchor="middle" fill="#dbeafe" font-family="Inter, sans-serif" font-size="9" font-weight="700">SOLUTION 5%</text>
+              <text x="0" y="56" text-anchor="middle" fill="#fde047" font-family="Inter, sans-serif" font-size="9" font-weight="800">60 mL (2 FL OZ)</text>
+            </g>
+          </g>
+        `;
+      } else if (productId === 'derma-roller') {
+        productGraphic = `
+          <g transform="translate(320, 215)">
+            <ellipse cx="0" cy="112" rx="185" ry="20" fill="rgba(0,0,0,0.55)"/>
+            <g transform="translate(15, 36)">
+              <rect x="-185" y="-34" width="370" height="68" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="-185" y="-34" width="370" height="14" rx="4" fill="#db2777"/>
+              <text x="55" y="6" text-anchor="middle" fill="#18181b" font-family="Inter, sans-serif" font-size="16" font-weight="900">Derma Roller • 540</text>
+              <ellipse cx="-110" cy="4" rx="34" ry="11" fill="#1f2937"/>
+              <rect x="-80" y="-2" width="58" height="12" rx="5" fill="#374151"/>
+            </g>
+            <g transform="translate(-15, -34)">
+              <rect x="-185" y="-34" width="370" height="68" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="-25" y="-34" width="210" height="68" rx="8" fill="#db2777"/>
+              <text x="80" y="7" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="18" font-weight="800">Derma roller system</text>
+              <circle cx="-125" cy="0" r="24" fill="#ffffff" stroke="#db2777" stroke-width="4"/>
+            </g>
+          </g>
+        `;
+      } else if (productId === 'roterbart-oil') {
+        productGraphic = `
+          <g transform="translate(320, 215)">
+            <ellipse cx="0" cy="116" rx="125" ry="18" fill="rgba(0,0,0,0.55)"/>
+            <g transform="translate(-56, 0)">
+              <rect x="-46" y="-105" width="92" height="210" rx="8" fill="#3f3f46" stroke="#71717a" stroke-width="2"/>
+              <text x="0" y="-70" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="900">ROTERBART</text>
+              <text x="0" y="-50" text-anchor="middle" fill="#e4e4e7" font-family="Inter, sans-serif" font-size="10" font-weight="600">Professionell</text>
+              <circle cx="0" cy="10" r="34" fill="#e4e4e7" opacity="0.9"/>
+              <text x="0" y="76" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="900">BEARD OIL</text>
+            </g>
+            <g transform="translate(56, 0)">
+              <rect x="-46" y="-105" width="92" height="210" rx="8" fill="#3f3f46" stroke="#71717a" stroke-width="2"/>
+              <text x="0" y="-70" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="900">ROTERBART</text>
+              <text x="0" y="-50" text-anchor="middle" fill="#e4e4e7" font-family="Inter, sans-serif" font-size="10" font-weight="600">Professionell</text>
+              <circle cx="0" cy="10" r="34" fill="#e4e4e7" opacity="0.9"/>
+              <text x="0" y="76" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="900">BEARD OIL</text>
+            </g>
+          </g>
+        `;
+      } else if (productId === 'immortal-nyc') {
+        productGraphic = `
+          <g transform="translate(320, 218)">
+            <ellipse cx="0" cy="96" rx="175" ry="20" fill="rgba(0,0,0,0.55)"/>
+            <g transform="translate(-85, 22)">
+              <rect x="-82" y="-26" width="164" height="72" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="-86" y="-42" width="172" height="26" rx="10" fill="#4ade80" stroke="#22c55e" stroke-width="2"/>
+              <text x="-12" y="14" text-anchor="middle" fill="#15803d" font-family="Inter, sans-serif" font-size="16" font-weight="900">IMMORTAL NYC</text>
+            </g>
+            <g transform="translate(88, 2)">
+              <circle cx="0" cy="0" r="82" fill="#4ade80" stroke="#86efac" stroke-width="4"/>
+              <circle cx="0" cy="0" r="64" fill="none" stroke="#166534" stroke-width="2" stroke-dasharray="6 4"/>
+              <text x="0" y="6" text-anchor="middle" fill="#14532d" font-family="Inter, sans-serif" font-size="15" font-weight="900">IMMORTAL</text>
+              <text x="0" y="24" text-anchor="middle" fill="#14532d" font-family="Inter, sans-serif" font-size="11" font-weight="800">NYC • MATTE</text>
+            </g>
+          </g>
+        `;
+      } else {
+        productGraphic = `
+          <g transform="translate(320, 215)">
+            <ellipse cx="0" cy="108" rx="145" ry="20" fill="rgba(0,0,0,0.55)"/>
+            <g transform="translate(0, 52)">
+              <rect x="-112" y="-24" width="224" height="62" rx="14" fill="#27272a" stroke="#52525b" stroke-width="2"/>
+              <rect x="-106" y="4" width="212" height="24" rx="6" fill="#7e22ce"/>
+              <text x="0" y="20" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="10" font-weight="800">CERA CREMOSA MATE • 150G</text>
+            </g>
+            <g transform="translate(0, -24)">
+              <circle cx="0" cy="0" r="86" fill="#27272a" stroke="#71717a" stroke-width="4"/>
+              <circle cx="0" cy="0" r="72" fill="#7e22ce"/>
+              <circle cx="0" cy="0" r="64" fill="none" stroke="#f3e8ff" stroke-width="2"/>
+              <text x="0" y="-44" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="9" font-weight="800">CERA CREMOSA MATE</text>
+              <text x="0" y="8" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="18" font-weight="900">ESTILO MONKEY</text>
+              <text x="0" y="52" text-anchor="middle" fill="#f3e8ff" font-family="Inter, sans-serif" font-size="10" font-weight="700">150G</text>
+            </g>
+          </g>
+        `;
+      }
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="${w}" height="${h}">
+          <defs>
+            <linearGradient id="marbleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0d0f12"/>
+              <stop offset="35%" stop-color="#22262f"/>
+              <stop offset="52%" stop-color="#3a404c"/>
+              <stop offset="75%" stop-color="#171a20"/>
+              <stop offset="100%" stop-color="#090b0e"/>
+            </linearGradient>
+            <radialGradient id="marbleGlow" cx="25%" cy="22%" r="65%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+              <stop offset="60%" stop-color="#cbd5e1" stop-opacity="0.06"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="640" height="420" fill="url(#marbleGrad)"/>
+          <rect width="640" height="420" fill="url(#marbleGlow)"/>
+          <path d="M-20 85 Q 160 35, 310 120 T 660 95" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="3"/>
+          <path d="M-30 295 Q 190 235, 370 330 T 670 275" fill="none" stroke="#e2e8f0" stroke-opacity="0.16" stroke-width="4"/>
+          <path d="M90 -10 Q 240 160, 170 430" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2.5"/>
+          <g transform="rotate(-18 320 210)" fill="#ffffff" fill-opacity="0.11" font-family="Georgia, serif" font-style="italic" font-size="22">
+            <text x="60" y="90">Juan Acosta</text>
+            <text x="240" y="90">Juan Acosta</text>
+            <text x="420" y="90">Juan Acosta</text>
+            <text x="90" y="175">Juan Acosta</text>
+            <text x="270" y="175">Juan Acosta</text>
+            <text x="450" y="175">Juan Acosta</text>
+            <text x="60" y="260">Juan Acosta</text>
+            <text x="240" y="260">Juan Acosta</text>
+            <text x="420" y="260">Juan Acosta</text>
+            <text x="90" y="345">Juan Acosta</text>
+            <text x="270" y="345">Juan Acosta</text>
+            <text x="450" y="345">Juan Acosta</text>
+          </g>
+          ${productGraphic}
+        </svg>
+      `.trim();
+
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    const CATEGORIES = [
+      'Todos',
+      'Cuidado y Estimulación',
+      'Peinado y Fijación',
+      'Barba'
+    ];
+
+    // Estado de la aplicación
+    const WHATSAPP_STORAGE_KEY = 'juan_acosta_whatsapp_number';
+    const DEFAULT_WHATSAPP_NUMBER = '573027918815';
+
+    const state = {
+      selectedCategory: 'Todos',
+      searchQuery: '',
+      expandedCards: new Set(),
+      cart: [], // { productId, quantity }
+      whatsappNumber: DEFAULT_WHATSAPP_NUMBER
+    };
+
+    // Carga y limpia el número de WhatsApp guardado en localStorage
+    function sanitizePhoneNumber(rawValue) {
+      return String(rawValue || '').replace(/\D+/g, '');
+    }
+
+    function loadWhatsappNumber() {
+      try {
+        const saved = localStorage.getItem(WHATSAPP_STORAGE_KEY);
+        if (saved && sanitizePhoneNumber(saved).length >= 8) {
+          state.whatsappNumber = sanitizePhoneNumber(saved);
+        } else {
+          state.whatsappNumber = DEFAULT_WHATSAPP_NUMBER;
+          localStorage.setItem(WHATSAPP_STORAGE_KEY, DEFAULT_WHATSAPP_NUMBER);
+        }
+      } catch (err) {
+        state.whatsappNumber = DEFAULT_WHATSAPP_NUMBER;
+      }
+
+      const input = document.getElementById('whatsappNumberInput');
+      if (input) {
+        input.value = state.whatsappNumber;
+      }
+      updateWhatsappStatusBadge();
+    }
+
+    function saveWhatsappNumber(rawValue) {
+      const cleaned = sanitizePhoneNumber(rawValue);
+      state.whatsappNumber = cleaned;
+      try {
+        localStorage.setItem(WHATSAPP_STORAGE_KEY, cleaned);
+      } catch (err) {
+        // Ignorar errores de almacenamiento privado
+      }
+      updateWhatsappStatusBadge();
+    }
+
+    function updateWhatsappStatusBadge() {
+      const badge = document.getElementById('whatsappStatusBadge');
+      if (!badge) return;
+      const activeDigits = state.whatsappNumber || DEFAULT_WHATSAPP_NUMBER;
+      if (activeDigits.length >= 8) {
+        badge.textContent = `Activo: +${activeDigits}`;
+        badge.className = 'text-[11px] text-emerald-400 font-medium';
+      } else {
+        badge.textContent = 'Configura tu número';
+        badge.className = 'text-[11px] text-amber-300 font-medium';
+      }
+    }
+
+    // Abre WhatsApp con un mensaje de prueba o con el pedido actual
+    function openWhatsappWithMessage(messageText, isTest = false) {
+      const phoneInput = document.getElementById('whatsappNumberInput');
+      const typedDigits = sanitizePhoneNumber(phoneInput ? phoneInput.value : state.whatsappNumber);
+      const targetNumber = typedDigits.length >= 8 ? typedDigits : DEFAULT_WHATSAPP_NUMBER;
+
+      if (typedDigits.length >= 8) {
+        saveWhatsappNumber(typedDigits);
+      }
+
+      copyToClipboard(
+        messageText,
+        isTest
+          ? `Mensaje de prueba copiado y abriendo WhatsApp (+${targetNumber})...`
+          : `Pedido copiado y abriendo WhatsApp (+${targetNumber})...`
+      );
+
+      const waUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(messageText)}`;
+      const openedWindow = window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!openedWindow) {
+        showToast('Mensaje copiado. Permite ventanas emergentes para abrir WhatsApp');
+      }
+    }
+
+    // Genera el resumen de pedido formateado
+    function buildOrderSummaryText() {
+      const customerInput = document.getElementById('customerNameInput');
+      const customerName = customerInput ? customerInput.value.trim() : '';
+
+      const lines = [
+        'Hola Juan Acosta, quiero solicitar el siguiente pedido:',
+        customerName ? `Cliente: ${customerName}` : null,
+        ''
+      ].filter((line) => line !== null);
+
+      let total = 0;
+      state.cart.forEach((item) => {
+        const prod = PRODUCTS.find((p) => p.id === item.productId);
+        if (!prod) return;
+        const subtotal = prod.price * item.quantity;
+        total += subtotal;
+        lines.push(`• ${item.quantity}x ${prod.name} — ${formatCOP(subtotal)}`);
+      });
+
+      lines.push('');
+      lines.push(`Total: ${formatCOP(total)}`);
+      return lines.join('\n');
+    }
+
+    // Copia texto al portapapeles con fallback para entornos restringidos
+    function copyToClipboard(text, successMsg) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(successMsg);
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente');
+      }
+    }
+
+    // Formatea valores numéricos en Pesos Colombianos (COP)
+    function formatCOP(amount) {
+      const safeNum = Number(amount) || 0;
+      return `$${safeNum.toLocaleString('es-CO')} COP`;
+    }
+
+    // Muestra notificaciones tipo toast sin usar alert()
+    let toastTimeoutId = null;
+    function showToast(message) {
+      const toastEl = document.getElementById('toastMessage');
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeoutId) {
+        clearTimeout(toastTimeoutId);
+      }
+      toastTimeoutId = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 2800);
+    }
+
+    // Genera la capa repetida de marca de agua "Juan Acosta"
+    function populateWatermark() {
+      const layer = document.getElementById('watermarkLayer');
+      if (!layer) return;
+      layer.innerHTML = '';
+      const totalItems = 96;
+      for (let i = 0; i < totalItems; i++) {
+        const span = document.createElement('span');
+        span.className = 'watermark-item';
+        span.textContent = 'Juan Acosta';
+        layer.appendChild(span);
+      }
+    }
+
+    // Renderiza los botones de filtro por categoría
+    function renderCategoryFilters() {
+      const container = document.getElementById('categoryFilters');
+      if (!container) return;
+      container.innerHTML = '';
+
+      CATEGORIES.forEach((category) => {
+        const isActive = state.selectedCategory === category;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.textContent = category;
+        btn.className = isActive
+          ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-zinc-950 shadow-md transition cursor-pointer'
+          : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/12 text-zinc-300 border border-white/12 transition cursor-pointer';
+
+        btn.addEventListener('click', () => {
+          state.selectedCategory = category;
+          renderCategoryFilters();
+          renderProducts();
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    // Filtra y renderiza las tarjetas de productos en la grilla
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const counter = document.getElementById('resultsCounter');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      if (!grid) return;
+
+      const normalizedSearch = state.searchQuery.trim().toLowerCase();
+
+      const filtered = PRODUCTS.filter((product) => {
+        const matchesCategory =
+          state.selectedCategory === 'Todos' || product.category === state.selectedCategory;
+
+        const searchableText = [
+          product.name,
+          product.subtitle,
+          product.category,
+          product.description,
+          product.usage
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        const matchesSearch = !normalizedSearch || searchableText.includes(normalizedSearch);
+        return matchesCategory && matchesSearch;
+      });
+
+      if (counter) {
+        counter.textContent =
+          filtered.length === 1
+            ? 'Mostrando 1 producto'
+            : `Mostrando ${filtered.length} productos`;
+      }
+
+      const hasActiveFilters = state.selectedCategory !== 'Todos' || normalizedSearch.length > 0;
+      if (resetBtn) {
+        resetBtn.classList.toggle('hidden', !hasActiveFilters);
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        if (emptyState) emptyState.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add('hidden');
+      grid.innerHTML = '';
+
+      filtered.forEach((product) => {
+        const isExpanded = state.expandedCards.has(product.id);
+        const artSrc = getProductArtworkDataUri(product.id, false);
+
+        const card = document.createElement('article');
+        card.className = 'product-card rounded-3xl overflow-hidden flex flex-col justify-between';
+
+        card.innerHTML = `
+          <div>
+            <div class="product-photo-frame marble-showcase-bg relative aspect-[16/10] w-full overflow-hidden border-b border-white/10">
+              <img
+                src="${artSrc}"
+                alt="${product.name}"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-semibold bg-black/65 text-zinc-100 border border-white/15 backdrop-blur-md">
+                ${product.badge}
+              </span>
+            </div>
+
+            <div class="p-5 sm:p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-zinc-400">${product.category}</p>
+                  <h3 class="font-serif-display text-2xl font-bold text-white mt-0.5 leading-snug">
+                    ${product.name}
+                  </h3>
+                  <p class="text-xs text-zinc-400 mt-0.5 line-clamp-2">${product.subtitle}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-base sm:text-lg font-bold text-white whitespace-nowrap">${formatCOP(product.price)}</p>
+                </div>
+              </div>
+
+              <p class="mt-4 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                ${product.description}
+              </p>
+
+              <button
+                type="button"
+                data-toggle-usage="${product.id}"
+                class="mt-3.5 text-xs font-semibold text-zinc-200 hover:text-white underline underline-offset-4 flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>${isExpanded ? 'Ocultar modo de uso' : 'Ver modo de uso'}</span>
+              </button>
+
+              <div class="${isExpanded ? 'mt-3 p-3.5 rounded-2xl bg-black/45 border border-white/10 text-xs text-zinc-300 leading-relaxed' : 'hidden'}">
+                <strong class="text-white block mb-1">Modo de uso:</strong>
+                ${product.usage}
+              </div>
+            </div>
+          </div>
+
+          <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-1">
+            <button
+              type="button"
+              data-add-to-cart="${product.id}"
+              class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-sm transition flex items-center justify-center gap-2 shadow-md cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Agregar al pedido</span>
+            </button>
+          </div>
+        `;
+
+        const toggleBtn = card.querySelector(`[data-toggle-usage="${product.id}"]`);
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            if (state.expandedCards.has(product.id)) {
+              state.expandedCards.delete(product.id);
+            } else {
+              state.expandedCards.add(product.id);
+            }
+            renderProducts();
+          });
+        }
+
+        const addBtn = card.querySelector(`[data-add-to-cart="${product.id}"]`);
+        if (addBtn) {
+          addBtn.addEventListener('click', () => {
+            addToCart(product.id);
+          });
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    // Agrega un producto a la lista de pedido
+    function addToCart(productId) {
+      const prod = PRODUCTS.find((p) => p.id === productId);
+      if (!prod) return;
+
+      const existing = state.cart.find((item) => item.productId === productId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        state.cart.push({ productId, quantity: 1 });
+      }
+
+      updateCartUI();
+      showToast(`"${prod.name}" agregado al pedido`);
+    }
+
+    // Modifica la cantidad de un ítem o lo elimina si llega a 0
+    function changeCartQuantity(productId, delta) {
+      const idx = state.cart.findIndex((item) => item.productId === productId);
+      if (idx === -1) return;
+
+      state.cart[idx].quantity += delta;
+      if (state.cart[idx].quantity <= 0) {
+        state.cart.splice(idx, 1);
+      }
+
+      updateCartUI();
+    }
+
+    // Abre o cierra el panel lateral de pedido
+    function setCartOpen(isOpen) {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartDrawerBackdrop');
+      if (!drawer || !backdrop) return;
+
+      if (isOpen) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          backdrop.classList.add('opacity-100');
+          drawer.classList.remove('translate-x-full');
+        });
+      } else {
+        backdrop.classList.remove('opacity-100');
+        backdrop.classList.add('opacity-0');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          backdrop.classList.add('hidden');
+        }, 220);
+      }
+    }
+
+    // Actualiza insignia, lista de productos del carrito, total y estado de botones
+    function updateCartUI() {
+      const badge = document.getElementById('cartCountBadge');
+      const container = document.getElementById('cartItemsContainer');
+      const totalText = document.getElementById('cartTotalText');
+      const generateBtn = document.getElementById('generateOrderBtn');
+      const clearBtn = document.getElementById('clearCartBtn');
+
+      const totalCount = state.cart.reduce((acc, item) => acc + item.quantity, 0);
+      const totalAmount = state.cart.reduce((acc, item) => {
+        const prod = PRODUCTS.find((p) => p.id === item.productId);
+        return acc + (prod ? prod.price * item.quantity : 0);
+      }, 0);
+
+      if (badge) {
+        badge.textContent = String(totalCount);
+      }
+
+      if (totalText) {
+        totalText.textContent = formatCOP(totalAmount);
+      }
+
+      if (generateBtn) {
+        generateBtn.disabled = state.cart.length === 0;
+      }
+
+      if (clearBtn) {
+        clearBtn.disabled = state.cart.length === 0;
+      }
+
+      if (!container) return;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center">
+            <p class="font-serif-display text-xl text-white mb-1">Tu lista está vacía</p>
+            <p class="text-xs text-zinc-400">Toca "Agregar al pedido" en cualquier producto para armar tu solicitud.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '';
+      state.cart.forEach((item) => {
+        const prod = PRODUCTS.find((p) => p.id === item.productId);
+        if (!prod) return;
+
+        const row = document.createElement('div');
+        row.className = 'rounded-2xl bg-white/[0.04] border border-white/12 p-3.5 flex items-center gap-3';
+        row.innerHTML = `
+          <img
+            src="${getProductArtworkDataUri(prod.id, true)}"
+            alt="${prod.name}"
+            class="w-14 h-14 rounded-xl object-cover border border-white/10 shrink-0"
+          />
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold text-white truncate">${prod.name}</p>
+            <p class="text-xs text-zinc-400">${formatCOP(prod.price * item.quantity)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              data-qty-minus="${prod.id}"
+              aria-label="Restar cantidad de ${prod.name}"
+              class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-sm flex items-center justify-center cursor-pointer"
+            >
+              -
+            </button>
+            <span class="w-6 text-center text-xs font-bold text-white">${item.quantity}</span>
+            <button
+              type="button"
+              data-qty-plus="${prod.id}"
+              aria-label="Sumar cantidad de ${prod.name}"
+              class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-sm flex items-center justify-center cursor-pointer"
+            >
+              +
+            </button>
+          </div>
+        `;
+
+        const minusBtn = row.querySelector(`[data-qty-minus="${prod.id}"]`);
+        const plusBtn = row.querySelector(`[data-qty-plus="${prod.id}"]`);
+        if (minusBtn) minusBtn.addEventListener('click', () => changeCartQuantity(prod.id, -1));
+        if (plusBtn) plusBtn.addEventListener('click', () => changeCartQuantity(prod.id, 1));
+
+        container.appendChild(row);
+      });
+    }
+
+    // Inicialización de eventos
+    function initEvents() {
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderProducts();
+        });
+      }
+
+      const clearFilters = () => {
+        state.selectedCategory = 'Todos';
+        state.searchQuery = '';
+        if (searchInput) searchInput.value = '';
+        renderCategoryFilters();
+        renderProducts();
+      };
+
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      const emptyResetBtn = document.getElementById('emptyResetBtn');
+      if (resetBtn) resetBtn.addEventListener('click', clearFilters);
+      if (emptyResetBtn) emptyResetBtn.addEventListener('click', clearFilters);
+
+      const openCartBtn = document.getElementById('openCartBtn');
+      const closeCartBtn = document.getElementById('closeCartBtn');
+      const backdrop = document.getElementById('cartDrawerBackdrop');
+      if (openCartBtn) openCartBtn.addEventListener('click', () => setCartOpen(true));
+      if (closeCartBtn) closeCartBtn.addEventListener('click', () => setCartOpen(false));
+      if (backdrop) backdrop.addEventListener('click', () => setCartOpen(false));
+
+      const generateOrderBtn = document.getElementById('generateOrderBtn');
+      if (generateOrderBtn) {
+        generateOrderBtn.addEventListener('click', () => {
+          if (state.cart.length === 0) return;
+          const summaryText = buildOrderSummaryText();
+          const summaryBox = document.getElementById('orderSummaryBox');
+          const summaryPre = document.getElementById('orderSummaryText');
+          if (summaryPre) summaryPre.textContent = summaryText;
+          if (summaryBox) summaryBox.classList.remove('hidden');
+
+          openWhatsappWithMessage(summaryText, false);
+        });
+      }
+
+      const testWhatsappBtn = document.getElementById('testWhatsappBtn');
+      if (testWhatsappBtn) {
+        testWhatsappBtn.addEventListener('click', () => {
+          const customerInput = document.getElementById('customerNameInput');
+          const customerName = customerInput ? customerInput.value.trim() : '';
+          const testMessage = [
+            'Hola Juan Acosta, esta es una prueba de conexión desde tu catálogo web.',
+            customerName ? `Remitente de prueba: ${customerName}` : null,
+            'Producto de prueba: 1x Polvo de textura — $32.000 COP'
+          ]
+            .filter((line) => line !== null)
+            .join('\n');
+
+          const summaryBox = document.getElementById('orderSummaryBox');
+          const summaryPre = document.getElementById('orderSummaryText');
+          if (summaryPre) summaryPre.textContent = testMessage;
+          if (summaryBox) summaryBox.classList.remove('hidden');
+
+          openWhatsappWithMessage(testMessage, true);
+        });
+      }
+
+      const whatsappNumberInput = document.getElementById('whatsappNumberInput');
+      if (whatsappNumberInput) {
+        whatsappNumberInput.addEventListener('input', (e) => {
+          saveWhatsappNumber(e.target.value);
+        });
+      }
+
+      const copyOrderSummaryBtn = document.getElementById('copyOrderSummaryBtn');
+      if (copyOrderSummaryBtn) {
+        copyOrderSummaryBtn.addEventListener('click', () => {
+          const summaryPre = document.getElementById('orderSummaryText');
+          if (summaryPre && summaryPre.textContent) {
+            copyToClipboard(summaryPre.textContent, 'Resumen copiado al portapapeles');
+          }
+        });
+      }
+
+      const clearCartBtn = document.getElementById('clearCartBtn');
+      if (clearCartBtn) {
+        clearCartBtn.addEventListener('click', () => {
+          state.cart = [];
+          updateCartUI();
+          showToast('Lista de pedido vaciada');
+        });
+      }
+
+      const copyLinkBtn = document.getElementById('copyLinkBtn');
+      if (copyLinkBtn) {
+        copyLinkBtn.addEventListener('click', () => {
+          const urlToCopy = window.location.href && window.location.href !== 'about:blank'
+            ? window.location.href
+            : 'Catálogo Juan Acosta - Barbería y Cuidado Personal';
+          copyToClipboard(urlToCopy, 'Enlace del catálogo copiado');
+        });
+      }
+    }
+
+    // Arranque del catálogo
+    document.addEventListener('DOMContentLoaded', () => {
+      populateWatermark();
+      loadWhatsappNumber();
+      renderCategoryFilters();
+      renderProducts();
+      updateCartUI();
+      initEvents();
+    });
+  </script>
+</body>
+</html>
